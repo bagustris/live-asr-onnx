@@ -18,7 +18,7 @@ def parse_args() -> argparse.Namespace:
 
     parser.add_argument(
         "--model", type=str, default=DEFAULT_MODEL,
-        help=f"onnx-asr model name or local ONNX path (default: {DEFAULT_MODEL})",
+        help=f"onnx-asr model name or local ONNX directory (default: {DEFAULT_MODEL})",
     )
     parser.add_argument(
         "--sample-rate", type=int, default=DEFAULT_SAMPLE_RATE,
