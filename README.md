@@ -7,7 +7,7 @@ A minimal, hackable streaming ASR application built for speech AI researchers. T
 ## Features
 
 - **Real-time streaming** from microphone with partial and finalized transcript display
-- **WAV file transcription** with token-level timestamps
+- **WAV file transcription** as timestamped segments
 - **CPU-optimized** inference via ONNX Runtime (no GPU needed)
 - **Energy-based VAD** for speech/silence detection with configurable thresholds
 - **Modular design** — swap models, VAD backends, or audio sources with minimal changes
@@ -97,6 +97,7 @@ All tunable parameters live in `src/config.py`:
 | `ENERGY_THRESHOLD` | `0.01` | RMS threshold for speech detection |
 | `SILENCE_DURATION` | `1.0` | Seconds of silence to finalize a segment |
 | `PARTIAL_INTERVAL` | `0.5` | Seconds between partial transcription updates |
+| `SEGMENT_PAUSE` | `1.0` | Pause that starts a new segment in `--wav` mode |
 | `MAX_BUFFER_DURATION` | `20.0` | Max buffer length before forced flush |
 
 ## Extending the Project
