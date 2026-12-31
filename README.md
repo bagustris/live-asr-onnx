@@ -65,7 +65,7 @@ usage: main.py (--mic | --wav PATH) [options]
   --mic                   Stream from microphone
   --wav PATH              Transcribe a WAV file
 
-  --model NAME            onnx-asr model name or local ONNX path
+  --model NAME            onnx-asr model name or local ONNX directory
                           (default: nemo-parakeet-tdt-0.6b-v2)
   --sample-rate INT       Audio sample rate in Hz (default: 16000)
   --chunk-size FLOAT      Mic chunk duration in seconds (default: 0.2)
@@ -104,7 +104,7 @@ All tunable parameters live in `src/config.py`:
 
 The codebase is intentionally hackable. Some common experiments:
 
-- **Swap the model**: pass `--model nemo-parakeet-tdt-0.6b-v3` for the multilingual variant, or point to a local ONNX directory.
+- **Swap the model**: pass `--model nemo-parakeet-tdt-0.6b-v3` for the multilingual variant, or point to a local ONNX directory (its `config.json` must name the `model_type`, as in the onnx-asr models on HuggingFace).
 - **Neural VAD**: replace the energy-based VAD in `streaming.py` with `onnx_asr.load_vad("silero")` for noisy environments.
 - **Timestamps in streaming**: the `ASREngine.transcribe_with_timestamps()` method is already wired — adapt `StreamProcessor` to emit per-word timestamps.
 - **Confidence scores / phonemes**: extend `ASREngine` to expose additional outputs from the ONNX model's logits.

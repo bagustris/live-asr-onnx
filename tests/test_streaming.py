@@ -8,6 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
+import asr_engine  # noqa: E402
 import streaming  # noqa: E402
 from asr_engine import group_tokens  # noqa: E402
 
@@ -77,3 +78,23 @@ def test_group_tokens_splits_at_sentences_and_pauses():
         {"text": "And", "start": 2.0, "end": 2.0},
         {"text": "then", "start": 4.0, "end": 4.0},
     ]
+
+
+def test_model_can_be_a_local_directory(monkeypatch, tmp_path):
+    calls = []
+
+    class FakeModel:
+        def with_timestamps(self):
+            return self
+
+    def load_model(model, path=None, **kwargs):
+        calls.append((model, path))
+        return FakeModel()
+
+    monkeypatch.setattr(asr_engine.onnx_asr, "load_model", load_model)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "my-model").mkdir()
+    asr_engine.ASREngine("my-model")
+    asr_engine.ASREngine("nemo-parakeet-tdt-0.6b-v2")
+    local = str(tmp_path / "my-model")
+    assert calls == [(local, local), ("nemo-parakeet-tdt-0.6b-v2", None)]

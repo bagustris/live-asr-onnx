@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import onnx_asr
 import onnxruntime as rt
@@ -59,7 +61,13 @@ class ASREngine:
         options = rt.SessionOptions()
         options.intra_op_num_threads = cpu_threads
 
-        self._model = onnx_asr.load_model(model_name, sess_options=options)
+        path = None
+        if os.path.isdir(model_name):
+            # The model type is read from config.json in the directory. The name must
+            # contain a "/", or onnx-asr takes it as the name of a known model.
+            model_name = path = os.path.abspath(model_name)
+
+        self._model = onnx_asr.load_model(model_name, path, sess_options=options)
         self._model_ts = self._model.with_timestamps()
 
     def transcribe(self, audio: np.ndarray, sample_rate: int = DEFAULT_SAMPLE_RATE) -> str:
